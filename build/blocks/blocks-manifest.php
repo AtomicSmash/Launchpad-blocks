@@ -2360,7 +2360,7 @@
 			'file:./index.6a150a6f3fe2252504d3.js'
 		),
 		'viewScript' => array(
-			'file:./view.04f106f87271afb2839d.js'
+			'file:./view.0ab8378f2017c871cd51.js'
 		),
 		'style' => array(
 			'file:./style.2da1e58ee81714849e57.css'

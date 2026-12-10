@@ -52,6 +52,7 @@ echo wp_kses_data(
 		array(
 			'class' => 'navigation-list-item' . ( $has_current_menu_item_as_child ? ' has-current-menu-item-as-child' : '' ),
 			'data-navigation-sub-menu' => '',
+			'data-state' => 'closed',
 			'style' => \Launchpad\Blocks\Helpers\convert_style_array_to_string( $wrapper_style ),
 		)
 	)

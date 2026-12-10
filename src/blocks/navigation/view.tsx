@@ -339,13 +339,20 @@ class NavigationSubMenu {
 				this.toggleSubMenu();
 			} else {
 				if (this.parentNavigation.subMenuClickedOpen === this.subMenuId) {
+					// If this submenu is currently clicked open, close it
 					this.parentNavigation.subMenuClickedOpen = null;
 					this.closeSubMenu();
 				} else if (this.parentNavigation.subMenuClickedOpen === null) {
+					// If no submenu is clicked open, mark it as clicked open
 					this.parentNavigation.subMenuClickedOpen = this.subMenuId;
+					if (!this.isSubMenuShown()) {
+						// If not opened by hover already (e.g. clicked with keyboard), open it
+						this.openSubMenu();
+					}
 				} else {
-					this.parentNavigation.closeAllSubMenus();
-					this.openSubMenu();
+					// If a submenu other than this one is open, switch to this one
+					this.parentNavigation.subMenuClickedOpen = this.subMenuId;
+					this.openSubMenu(); // This will close the other submenu
 				}
 			}
 		});
@@ -389,6 +396,7 @@ class NavigationSubMenu {
 		document.addEventListener("keyup", (event) => {
 			if (this.isSubMenuShown() && event.key === "Escape") {
 				this.parentNavigation.closeAllSubMenus();
+				this.parentNavigation.subMenuClickedOpen = null;
 			}
 		});
 	}

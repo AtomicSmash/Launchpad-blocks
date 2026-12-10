@@ -3,7 +3,7 @@
         'name' => 'atomicsmash/launchpad-blocks',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '9f844f44578304453ec97e17a5a73f3ef57836cd',
+        'reference' => 'b069affd25b386cf6523e2cae3ca50a76cbd0699',
         'type' => 'wordpress-plugin',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -22,7 +22,7 @@
         'atomicsmash/launchpad-blocks' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '9f844f44578304453ec97e17a5a73f3ef57836cd',
+            'reference' => 'b069affd25b386cf6523e2cae3ca50a76cbd0699',
             'type' => 'wordpress-plugin',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

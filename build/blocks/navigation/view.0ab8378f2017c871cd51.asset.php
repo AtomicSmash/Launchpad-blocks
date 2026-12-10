@@ -2,5 +2,5 @@
 	'dependencies' => array(
 		'wp-hooks'
 	),
-	'version' => '04f106f87271afb2839d'
+	'version' => '0ab8378f2017c871cd51'
 );

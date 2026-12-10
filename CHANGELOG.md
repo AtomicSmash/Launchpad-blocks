@@ -1,5 +1,11 @@
 # @atomicsmash/launchpad-blocks
 
+## 11.3.0-beta.2
+
+### Patch Changes
+
+- dec1cf0: fix inconsistencies with menu handling
+
 ## 11.3.0-beta.1
 
 ### Patch Changes
