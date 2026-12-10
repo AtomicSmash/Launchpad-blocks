@@ -1,5 +1,11 @@
 # @atomicsmash/launchpad-blocks
 
+## 11.3.0-beta.1
+
+### Patch Changes
+
+- 3f7dca2: Fix type lib file generation
+
 ## 11.3.0-beta.0
 
 ### Minor Changes
