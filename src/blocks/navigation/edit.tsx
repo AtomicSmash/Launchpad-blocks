@@ -1,7 +1,12 @@
 import type { InterpretedAttributes } from "./attributes";
 import type { InterpretedUsedContext } from "./context";
 import type { CreateBlockEditProps } from "@atomicsmash/blocks-helpers";
-import { useBlockProps, useInnerBlocksProps } from "@wordpress/block-editor";
+import {
+	InspectorControls,
+	useBlockProps,
+	useInnerBlocksProps,
+} from "@wordpress/block-editor";
+import { Panel, PanelBody, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import { useEffect } from "react";
 
@@ -18,7 +23,7 @@ export type BlockEditProps = CreateBlockEditProps<
  */
 export function Edit({
 	clientId,
-	attributes: { navId: navIdAttribute },
+	attributes: { navId: navIdAttribute, openExpandedSubmenuOnHover },
 	setAttributes,
 }: BlockEditProps) {
 	const navId = navIdAttribute ?? `nav-${clientId}`;
@@ -47,6 +52,22 @@ export function Edit({
 
 	return (
 		<>
+			<InspectorControls>
+				<Panel>
+					<PanelBody title="Submenu settings">
+						<ToggleControl
+							checked={openExpandedSubmenuOnHover}
+							label={"Should the submenu show if on hover?"}
+							help={
+								"This only affects the expanded menu (not-collapsed) and doesn't interfere with click to open."
+							}
+							onChange={(newChecked) => {
+								setAttributes({ openExpandedSubmenuOnHover: newChecked });
+							}}
+						/>
+					</PanelBody>
+				</Panel>
+			</InspectorControls>
 			<div {...blockProps}>
 				<div {...innerBlocksProps}></div>
 			</div>

@@ -55,6 +55,7 @@ echo wp_kses_data(
 				'data-launchpad-navigation' => 'true',
 				'data-state' => 'closed',
 				'data-nav-id' => esc_attr( $attributes['navId'] ),
+				'data-open-expanded-submenu-on-hover' => $attributes['openExpandedSubmenuOnHover'] ? 'true' : 'false',
 			)
 		)
 	)

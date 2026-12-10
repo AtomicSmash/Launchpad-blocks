@@ -2262,7 +2262,7 @@
 			'file:./index.c4a2935e85d56f680269.js'
 		),
 		'style' => array(
-			'file:./style.56104d9460ccbad83033.css'
+			'file:./style.a8a142f66d1e31a4a5e9.css'
 		),
 		'editorStyle' => array(
 			'file:./editor-style.d585d223be9c0e0daff5.css'
@@ -2357,10 +2357,10 @@
 			'links'
 		),
 		'editorScript' => array(
-			'file:./index.44c217b6daabc9d3df0c.js'
+			'file:./index.6a150a6f3fe2252504d3.js'
 		),
 		'viewScript' => array(
-			'file:./view.a4370e8cc4579a6edee4.js'
+			'file:./view.04f106f87271afb2839d.js'
 		),
 		'style' => array(
 			'file:./style.2da1e58ee81714849e57.css'
@@ -2376,6 +2376,10 @@
 			'navListContext' => array(
 				'type' => 'string',
 				'default' => 'Primary navigation'
+			),
+			'openExpandedSubmenuOnHover' => array(
+				'type' => 'boolean',
+				'default' => false
 			)
 		),
 		'supports' => array(

@@ -11,16 +11,13 @@ import {
 	arrow,
 } from "@floating-ui/dom";
 import { applyFilters } from "@wordpress/hooks";
-import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
 import {
 	getPixelNumber,
 	getTimeInMilliseconds,
 } from "@launchpadBlocks/helpers";
-import { Icon } from "@launchpadBlocks/svgs";
 
 class Navigation {
-	private navigation: HTMLElementTagNameMap["nav"];
+	public element: HTMLElementTagNameMap["nav"];
 	private subMenus: NavigationSubMenu[] = [];
 	private navigationParent: HTMLElement;
 	private trigger: HTMLButtonElement;
@@ -33,6 +30,7 @@ class Navigation {
 	public hasOpenSubMenu = false;
 	public navListHeight = 0;
 	private windowWidth: number | null = null;
+	public subMenuClickedOpen: string | null = null;
 
 	constructor() {
 		const navigation = document.querySelector<HTMLDivElement>(
@@ -41,29 +39,27 @@ class Navigation {
 		if (!navigation) {
 			throw new Error("Unable to find the navigation element.");
 		}
-		this.navigation = navigation;
+		this.element = navigation;
 		if (
-			this.navigation.parentElement!.classList.contains(
-				"wp-block-template-part",
-			)
+			this.element.parentElement!.classList.contains("wp-block-template-part")
 		) {
-			this.navigation.parentElement!.replaceWith(this.navigation);
+			this.element.parentElement!.replaceWith(this.element);
 		}
-		const navigationParent = this.navigation.parentElement;
+		const navigationParent = this.element.parentElement;
 		if (!navigationParent) {
 			throw new Error(
 				"Unable to find the element which contains the navigation block.",
 			);
 		}
 		this.navigationParent = navigationParent;
-		const trigger = this.navigation.querySelector<HTMLButtonElement>(
+		const trigger = this.element.querySelector<HTMLButtonElement>(
 			`button[data-navigation-content-toggle]`,
 		);
 		if (!trigger) {
 			throw new Error("Unable to determine the menu's trigger button.");
 		}
 		this.trigger = trigger;
-		const navigationContent = this.navigation.querySelector<HTMLDivElement>(
+		const navigationContent = this.element.querySelector<HTMLDivElement>(
 			`[data-navigation-content]`,
 		);
 		if (!navigationContent) {
@@ -120,19 +116,19 @@ class Navigation {
 	private initialiseMenu() {
 		this.fullMenuWidth = this.navigationContent.scrollWidth;
 		this.recalculateIfContentIsCollapsed();
-		const subMenus = this.navigation.querySelectorAll<HTMLLIElement>(
+		const subMenus = this.element.querySelectorAll<HTMLLIElement>(
 			"li[data-navigation-sub-menu]",
 		);
 		for (const subMenu of subMenus) {
 			this.subMenus.push(new NavigationSubMenu(subMenu, this));
 		}
-		this.navigation.classList.remove("menu-js-loading");
+		this.element.classList.remove("menu-js-loading");
 	}
 	public isMenuCollapsed() {
-		return this.navigation.dataset.isMenuCollapsed === "collapsed";
+		return this.element.dataset.isMenuCollapsed === "collapsed";
 	}
 	public isMenuOpen() {
-		return this.navigation.dataset.state === "open";
+		return this.element.dataset.state === "open";
 	}
 
 	public openCollapsedMenu() {
@@ -147,7 +143,7 @@ class Navigation {
 		this.overlay.hidden = false;
 		// Set timeout is used to push these changes to the next tick so the transition occurs as expected.
 		setTimeout(() => {
-			this.navigation.dataset.state = "open";
+			this.element.dataset.state = "open";
 			this.trigger.dataset.state = "open";
 			this.trigger.setAttribute("aria-expanded", "true");
 			this.navigationContent.dataset.state = "open";
@@ -166,13 +162,13 @@ class Navigation {
 		this.closeAllSubMenus();
 		document.body.classList.remove("menu-is-open");
 
-		this.navigation.dataset.state = "closed";
+		this.element.dataset.state = "closed";
 		this.trigger.dataset.state = "closed";
 		this.trigger.setAttribute("aria-expanded", "false");
 		this.navigationContent.dataset.state = "closed";
 
 		const navigationMenuOpenCloseTiming = getTimeInMilliseconds(
-			getComputedStyle(this.navigation).getPropertyValue(
+			getComputedStyle(this.element).getPropertyValue(
 				"--navigation-menu-open-close-timing",
 			),
 		);
@@ -192,11 +188,11 @@ class Navigation {
 	}
 	public getAvailableMenuSpace() {
 		const isCurrentlyCollapsed = this.isMenuCollapsed();
-		this.navigation.dataset.isMenuCollapsed = "expanded";
+		this.element.dataset.isMenuCollapsed = "expanded";
 		let otherElementsCount = 0;
 		let otherElementsWidths = 0;
 		for (const element of this.navigationParent.children) {
-			if (element === this.navigation) {
+			if (element === this.element) {
 				continue;
 			}
 			otherElementsWidths += element.clientWidth;
@@ -221,9 +217,9 @@ class Navigation {
 				) *
 					otherElementsCount +
 				otherElementsWidths);
-		this.navigation.style.flexGrow = "";
+		this.element.style.flexGrow = "";
 		if (isCurrentlyCollapsed) {
-			this.navigation.dataset.isMenuCollapsed = "collapsed";
+			this.element.dataset.isMenuCollapsed = "collapsed";
 		}
 		return availableSpace;
 	}
@@ -234,10 +230,10 @@ class Navigation {
 		this.windowWidth = window.innerWidth;
 		this.closeCollapsedMenu();
 		this.closeAllSubMenus();
-		this.navigation.classList.add("menu-js-loading");
+		this.element.classList.add("menu-js-loading");
 		const availableMenuSpace = this.getAvailableMenuSpace();
 		const shouldCollapseMenu = this.fullMenuWidth >= availableMenuSpace;
-		this.navigation.dataset.isMenuCollapsed = shouldCollapseMenu
+		this.element.dataset.isMenuCollapsed = shouldCollapseMenu
 			? "collapsed"
 			: "expanded";
 		this.navigationContent.hidden = shouldCollapseMenu;
@@ -248,7 +244,7 @@ class Navigation {
 		)!;
 		navList.style.height = "";
 
-		this.navigation.classList.remove("menu-js-loading");
+		this.element.classList.remove("menu-js-loading");
 		document.body.style.setProperty(
 			"--header-height",
 			`${document.querySelector(".site-header")!.clientHeight}px`,
@@ -274,6 +270,7 @@ class NavigationSubMenu {
 	private subMenu: HTMLLIElement;
 	private subMenuIsChild: boolean;
 	private trigger: HTMLButtonElement;
+	private subMenuId: string;
 	private subMenuContent: HTMLDivElement;
 	private subMenuArrow: HTMLDivElement;
 	private backButton: HTMLButtonElement | null = null;
@@ -288,10 +285,14 @@ class NavigationSubMenu {
 				bottom: number;
 				left: number;
 		  }> = SHIFT_PADDING_DEFAULT;
+	private shouldOpenExpandedSubmenuOnHover = false;
 
 	constructor(subMenu: HTMLLIElement, parentNavigation: Navigation) {
 		this.subMenu = subMenu;
 		this.parentNavigation = parentNavigation;
+		this.shouldOpenExpandedSubmenuOnHover =
+			this.parentNavigation.element.dataset.openExpandedSubmenuOnHover ===
+			"true";
 
 		this.subMenuIsChild =
 			this.subMenu.closest(".menu-group-list-item-submenu") !== null;
@@ -310,6 +311,7 @@ class NavigationSubMenu {
 			throw new Error("Unable to determine the sub menu's content.");
 		}
 		this.subMenuContent = subMenuContent;
+		this.subMenuId = subMenuContent.id;
 
 		const subMenuArrow = this.subMenuContent.querySelector<HTMLDivElement>(
 			`:scope > div[data-navigation-sub-menu-arrow]`,
@@ -330,7 +332,58 @@ class NavigationSubMenu {
 		this.maybeAddBackButton();
 
 		this.trigger.addEventListener("click", () => {
-			this.toggleSubMenu();
+			if (
+				!this.shouldOpenExpandedSubmenuOnHover ||
+				this.parentNavigation.isMenuCollapsed()
+			) {
+				this.toggleSubMenu();
+			} else {
+				if (this.parentNavigation.subMenuClickedOpen === this.subMenuId) {
+					this.parentNavigation.subMenuClickedOpen = null;
+					this.closeSubMenu();
+				} else if (this.parentNavigation.subMenuClickedOpen === null) {
+					this.parentNavigation.subMenuClickedOpen = this.subMenuId;
+				} else {
+					this.parentNavigation.closeAllSubMenus();
+					this.openSubMenu();
+				}
+			}
+		});
+		this.trigger.addEventListener("mouseenter", () => {
+			if (
+				this.shouldOpenExpandedSubmenuOnHover &&
+				this.parentNavigation.isMenuCollapsed() === false &&
+				!this.parentNavigation.subMenuClickedOpen
+			) {
+				this.openSubMenu();
+			}
+		});
+		this.trigger.addEventListener("mouseleave", () => {
+			if (
+				this.shouldOpenExpandedSubmenuOnHover &&
+				!this.parentNavigation.subMenuClickedOpen &&
+				this.parentNavigation.isMenuCollapsed() === false
+			) {
+				this.closeSubMenu();
+			}
+		});
+		this.subMenuContent.addEventListener("mouseenter", () => {
+			if (
+				this.shouldOpenExpandedSubmenuOnHover &&
+				this.parentNavigation.isMenuCollapsed() === false &&
+				!this.parentNavigation.subMenuClickedOpen
+			) {
+				this.openSubMenu();
+			}
+		});
+		this.subMenuContent.addEventListener("mouseleave", () => {
+			if (
+				this.shouldOpenExpandedSubmenuOnHover &&
+				!this.parentNavigation.subMenuClickedOpen &&
+				this.parentNavigation.isMenuCollapsed() === false
+			) {
+				this.closeSubMenu();
+			}
 		});
 
 		document.addEventListener("keyup", (event) => {

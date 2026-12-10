@@ -1,5 +1,11 @@
 # @atomicsmash/launchpad-blocks
 
+## 11.3.0-beta.0
+
+### Minor Changes
+
+- 37e549f: Add hover option for submenu dropdowns in navigation block
+
 ## 11.2.0
 
 ### Minor Changes

@@ -12,6 +12,10 @@ export const attributes = {
 		type: "string",
 		default: "Primary navigation",
 	},
+	openExpandedSubmenuOnHover: {
+		type: "boolean",
+		default: false,
+	},
 } as const satisfies BlockAttributes;
 export type Attributes = typeof attributes;
 export type InterpretedAttributes = InterpretAttributes<Supports, Attributes>;

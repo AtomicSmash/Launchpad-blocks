@@ -39,6 +39,10 @@
 	&[data-state="open"] {
 		opacity: 1;
 	}
+
+	&[data-state="closed"] {
+		z-index: calc(var(--wp--custom--z-index--navigation-popover) - 1);
+	}
 }
 
 .wp-block-launchpad-blocks-navigation[data-is-menu-collapsed="expanded"]
